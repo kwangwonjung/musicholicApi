@@ -8,6 +8,7 @@ export async function OPTIONS() {
 
 export async function POST(request: NextRequest) {
   try {
+    
     const body = await request.json();
     const { year, month, tester } = body;
  
@@ -18,13 +19,14 @@ export async function POST(request: NextRequest) {
         { status: 400, headers: corsHeaders }
       );
     }
-
+    
     // 공통 함수를 통한 Supabase RPC 호출
     const data = await fetchSupabaseApi('/rest/v1/rpc/get_tester_calendar', 'POST', {
       target_year: Number(year),
       target_month: Number(month),
       p_tester: tester,
     });
+    
 
     return NextResponse.json({ success: true, data }, { status: 200, headers: corsHeaders });
 
