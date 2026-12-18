@@ -80,7 +80,7 @@ async function insertTestResultToSupabase(data: any) {
         const maxScore = Number(rows[0].TEST_SCORE) || 0;
         console.log('maxScore : ' + maxScore);
         
-        if (score < maxScore) {
+        if (score <= maxScore) {
           useYn = 'Y';
         } else {
           useYn = 'N';
